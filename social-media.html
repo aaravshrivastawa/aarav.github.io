@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aarav Shrivastava — Social Media Management</title>
+  <meta name="description" content="Social media management portfolio by Aarav Shrivastava — strategy, content, reels, publishing and paid social.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#101010;
+      --paper:#f3efe7;
+      --ink:#151515;
+      --muted:#aaa398;
+      --line:rgba(243,239,231,.13);
+      --line-dark:rgba(21,21,21,.12);
+      --accent:#c67752;
+      --accent-soft:#d7a083;
+      --card:#171717;
+      --white:#f7f4ee;
+      --max:1180px;
+    }
+    *{box-sizing:border-box;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--paper);font-family:"DM Sans",system-ui,sans-serif;overflow-x:hidden}
+    a{color:inherit}
+    img{display:block;max-width:100%}
+    ::selection{background:var(--accent);color:#fff}
+    .wrap{width:min(var(--max),calc(100% - 48px));margin:0 auto}
+    .serif{font-family:"Playfair Display",Georgia,serif}
+    .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+    .nav{position:sticky;top:0;z-index:50;background:rgba(16,16,16,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+    .nav-inner{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font-weight:700;letter-spacing:.12em;font-size:11px;text-decoration:none}
+    .nav-links{display:flex;gap:26px;align-items:center}
+    .nav-links a{font-size:13px;text-decoration:none;color:rgba(243,239,231,.63);position:relative;transition:color .25s ease}
+    .nav-links a:after{content:"";position:absolute;left:0;bottom:-6px;width:100%;height:1px;background:var(--paper);transform:scaleX(0);transform-origin:right;transition:transform .28s ease}
+    .nav-links a:hover,.nav-links a.active{color:var(--paper)}
+    .nav-links a:hover:after,.nav-links a.active:after{transform:scaleX(1);transform-origin:left}
+    .menu-btn{display:none;border:0;background:none;color:var(--paper);font-size:13px}
+
+    .hero{padding:84px 0 72px;border-bottom:1px solid var(--line)}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(300px,.72fr);gap:72px;align-items:end}
+    .hero h1{font-size:clamp(52px,7vw,94px);line-height:.93;letter-spacing:-.045em;margin:16px 0 24px;font-weight:600;max-width:920px}
+    .hero h1 em{font-weight:500}
+    .hero-copy{max-width:680px;font-size:17px;line-height:1.7;color:#c6c0b7}
+    .hero-side{border-left:1px solid var(--line);padding-left:28px}
+    .hero-side p{font-size:13px;line-height:1.7;color:var(--muted);margin:0 0 18px}
+    .stamp{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);padding:10px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#cfc8bf}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+
+    .intro-strip{background:var(--paper);color:var(--ink);padding:34px 0;border-bottom:1px solid #ded8cc}
+    .intro-grid{display:grid;grid-template-columns:1fr 2fr;gap:44px;align-items:start}
+    .intro-strip .eyebrow{color:#655d53}
+    .intro-big{font-size:24px;line-height:1.35;max-width:820px}
+    .intro-big strong{font-weight:600}
+
+    section{padding:84px 0;border-bottom:1px solid var(--line)}
+    .section-head{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:34px}
+    .section-head h2{font-size:clamp(34px,4.2vw,56px);line-height:1;letter-spacing:-.035em;margin:0;font-weight:600}
+    .section-head p{max-width:430px;margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+
+    .cases{display:grid;gap:72px}
+    .case{display:grid;grid-template-columns:minmax(320px,.8fr) minmax(0,1.2fr);gap:48px;padding-top:48px;border-top:1px solid var(--line)}
+    .case:first-child{padding-top:0;border-top:0}
+    .case-visual{position:relative;background:#191919;border:1px solid var(--line);overflow:hidden;min-height:420px}
+    .case-visual img{width:100%;height:100%;object-fit:cover;object-position:top center;filter:saturate(.92)}
+    .case-label{position:absolute;left:16px;bottom:16px;background:rgba(16,16,16,.9);border:1px solid var(--line);padding:8px 10px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#d8d2c8}
+    .case-main h3{font-size:40px;letter-spacing:-.03em;line-height:1;margin:0 0 12px}
+    .case-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+    .tag{border:1px solid var(--line);padding:7px 9px;color:#bbb2a7;font-size:11px}
+    .case-main>p{color:#c9c1b6;line-height:1.75;font-size:15px;max-width:720px}
+    .case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
+    .mini-block{border-top:1px solid var(--line);padding-top:14px}
+    .mini-block h4{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:#d9d2c8;margin:0 0 9px}
+    .mini-block p,.mini-block li{font-size:13px;line-height:1.7;color:var(--muted)}
+    .mini-block ul{margin:0;padding-left:16px}
+
+    .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .metric{border-top:1px solid var(--line);padding:20px 0 10px}
+    .metric strong{display:block;font-size:40px;letter-spacing:-.04em;line-height:1;margin-bottom:8px;font-weight:600}
+    .metric span{font-size:11px;color:var(--muted);line-height:1.5}
+    .note{font-size:11px;color:#827c73;margin-top:16px;line-height:1.6}
+
+    .reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .reel{display:flex;flex-direction:column;min-height:310px;padding:22px;border:1px solid var(--line);background:var(--card);text-decoration:none;transition:transform .35s ease,border-color .35s ease,background .35s ease}
+    .reel:hover{transform:translateY(-6px);border-color:rgba(243,239,231,.28);background:#1b1b1b}
+    .reel-number{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+    .reel h3{font-size:26px;line-height:1.05;letter-spacing:-.025em;margin:62px 0 12px}
+    .reel p{font-size:13px;line-height:1.7;color:var(--muted);margin:0 auto 18px 0;max-width:320px}
+    .reel .open{margin-top:auto;display:inline-flex;align-items:center;gap:8px;color:#e1dbd1;font-size:12px}
+
+    .process{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+    .step{min-height:190px;padding:18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .3s ease}
+    .step:hover{background:#171717}
+    .step-no{font-size:11px;color:var(--accent);letter-spacing:.1em}
+    .step h3{font-size:17px;line-height:1.1;margin:62px 0 10px}
+    .step p{font-size:11px;line-height:1.65;color:var(--muted);margin:0}
+
+    .services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .service{border:1px solid var(--line);padding:22px;min-height:190px;transition:transform .35s ease,border-color .35s ease}
+    .service:hover{transform:translateY(-5px);border-color:rgba(243,239,231,.25)}
+    .service h3{font-size:20px;margin:54px 0 10px}
+    .service p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
+
+    .ads{background:var(--paper);color:var(--ink);padding:44px 0;border-bottom:1px solid #ddd5c9}
+    .ads-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:52px;align-items:start}
+    .ads h2{font-size:44px;line-height:1;letter-spacing:-.04em;margin:0 0 12px}
+    .ads p{font-size:14px;line-height:1.8;color:#514a41}
+    .ads ul{margin:0;padding:0;list-style:none}
+    .ads li{border-top:1px solid #cfc7ba;padding:13px 0;font-size:13px;color:#3f3932;display:flex;justify-content:space-between;gap:20px}
+    .ads li span:last-child{color:#7b736a}
+
+    .tools{display:grid;grid-template-columns:1fr 2fr;gap:50px}
+    .tool-cloud{display:flex;flex-wrap:wrap;gap:10px;align-content:start}
+    .tool{border:1px solid var(--line);padding:11px 13px;color:#cfc8be;font-size:12px}
+    .tools-copy{max-width:640px}
+    .tools-copy p{color:var(--muted);line-height:1.75;font-size:14px}
+
+    .cta{padding:110px 0 120px;text-align:center}
+    .cta h2{font-size:clamp(46px,7vw,88px);line-height:.95;letter-spacing:-.05em;margin:0 auto 20px;max-width:900px}
+    .cta p{max-width:600px;margin:0 auto 28px;color:var(--muted);line-height:1.7;font-size:15px}
+    .cta a{display:inline-flex;align-items:center;gap:10px;background:var(--paper);color:var(--ink);padding:14px 20px;text-decoration:none;font-weight:600;font-size:13px;transition:transform .25s ease}
+    .cta a:hover{transform:translateY(-3px)}
+    footer{padding:24px 0 36px;color:#716b63;font-size:11px;border-top:1px solid var(--line)}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px}
+
+    @media (max-width: 980px){
+      .hero-grid,.case,.ads-grid,.tools,.intro-grid{grid-template-columns:1fr}
+      .hero-side{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:22px}
+      .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .process{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .services{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .reels{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media (max-width: 720px){
+      .wrap{width:min(var(--max),calc(100% - 28px))}
+      .nav-inner{min-height:62px}
+      .nav-links{display:none}
+      .menu-btn{display:block}
+      .hero{padding:62px 0 54px}
+      .hero h1{font-size:clamp(46px,14vw,72px)}
+      section{padding:64px 0}
+      .section-head{display:block}
+      .section-head p{margin-top:16px}
+      .case-main h3{font-size:34px}
+      .case-grid{grid-template-columns:1fr}
+      .metrics,.services,.reels{grid-template-columns:1fr}
+      .process{grid-template-columns:1fr}
+      .step{min-height:150px}
+      .step h3{margin-top:42px}
+      .footer-inner{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html">AARAV K. SHRIVASTAVA</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Main</a>
+        <a href="#case-studies" class="active">Social work</a>
+        <a href="#process">Process</a>
+        <a href="#tools">Tools</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false">Menu</button>
+      <div id="mobileMenu" hidden style="position:absolute;right:14px;top:60px;background:#181818;border:1px solid rgba(243,239,231,.13);padding:10px;min-width:180px">
+        <a href="index.html" style="display:block;padding:9px;color:#d7d0c6;text-decoration:none;font-size:13px">Main</a>
+        <a href="#case-studies" style="display:block;padding:9px;color:#d7d0c6;text-decoration:none;font-size:13px">Social work</a>
+        <a href="#process" style="display:block;padding:9px;color:#d7d0c6;text-decoration:none;font-size:13px">Process</a>
+        <a href="#tools" style="display:block;padding:9px;color:#d7d0c6;text-decoration:none;font-size:13px">Tools</a>
+        <a href="#contact" style="display:block;padding:9px;color:#d7d0c6;text-decoration:none;font-size:13px">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Social Media Management / Selected Work</div>
+          <h1>Making a business look <em class="serif">alive</em>, credible and worth following.</h1>
+          <p class="hero-copy">I work from the business outward: understand what the brand sells, decide what the audience needs to see, then turn that into a consistent rhythm of posts, Reels, Stories and campaigns.</p>
+        </div>
+        <aside class="hero-side">
+          <div class="stamp"><span class="dot"></span> strategy + content + execution</div>
+          <p style="margin-top:18px">This page brings together the social work I can publicly show: client account snapshots, short-form edits, content thinking, publishing systems and paid social.</p>
+          <p>Where exact analytics are not available in the supplied evidence, I have deliberately avoided inventing them.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="intro-strip">
+      <div class="wrap intro-grid">
+        <div class="eyebrow">The role I play</div>
+        <div class="intro-big">Not just “make a post.” <strong>I take the raw material a business already has—products, services, projects, offers and footage—and turn it into a repeatable content system.</strong></div>
+      </div>
+    </section>
+
+    <section id="case-studies">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">01 / Case studies</div>
+            <h2>Real accounts. Real creative work.</h2>
+          </div>
+          <p>The screenshots below are the account states supplied as portfolio evidence. I use them as proof of the accounts and the type of content environment I worked inside—not as invented before/after growth claims.</p>
+        </div>
+
+        <div class="cases">
+          <article class="case">
+            <div class="case-visual">
+              <img src="assets/social/glamour-look-account.png" alt="Glamour Look Unisex Salon Instagram account snapshot">
+              <div class="case-label">Glamour Look / Beauty</div>
+            </div>
+            <div class="case-main">
+              <div class="eyebrow">Client account / Motihari, Bihar</div>
+              <h3>Glamour Look Unisex Salon</h3>
+              <div class="case-meta">
+                <span class="tag">social management</span><span class="tag">Reels</span><span class="tag">graphics</span><span class="tag">campaigns</span><span class="tag">paid social</span>
+              </div>
+              <p>I worked around the reality of a local beauty business: the content has to make the service visible, keep the page active, create trust and still feel like the brand—not like a template factory.</p>
+              <div class="case-grid">
+                <div class="mini-block"><h4>Creative direction</h4><p>Fast visual hooks, service-led storytelling, transformation moments, local relevance and clear brand recall.</p></div>
+                <div class="mini-block"><h4>Execution</h4><p>Instagram posts, Reels, Stories, creative assets, captions, publishing rhythm and campaign-led content.</p></div>
+                <div class="mini-block"><h4>What I was solving</h4><p>Turn a real-world salon into a page that feels current, trustworthy and easy for a prospective customer to understand.</p></div>
+                <div class="mini-block"><h4>Snapshot</h4><p>Supplied account screenshot shows 576 posts, 934 followers and 81 following at capture time.</p></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="case">
+            <div class="case-visual">
+              <img src="assets/social/ramjee-prasad-account.png" alt="Ramjee Prasad Jewellers Instagram account snapshot">
+              <div class="case-label">Ramjee Prasad / Jewellery</div>
+            </div>
+            <div class="case-main">
+              <div class="eyebrow">Client account / Jewellery & retail</div>
+              <h3>Ramjee Prasad Jewellers & Sons</h3>
+              <div class="case-meta">
+                <span class="tag">product content</span><span class="tag">Reels</span><span class="tag">brand storytelling</span><span class="tag">campaigns</span><span class="tag">paid social</span>
+              </div>
+              <p>Jewellery is emotional and visual, so the content needs to balance product beauty with brand memory. The work was built around making individual pieces feel desirable while keeping the overall account visually coherent.</p>
+              <div class="case-grid">
+                <div class="mini-block"><h4>Creative direction</h4><p>Product-first framing, detail shots, restrained motion, premium typography and storytelling around identity rather than price alone.</p></div>
+                <div class="mini-block"><h4>Execution</h4><p>Feed creatives, short-form video, promotional storytelling, product-led content and social campaign assets.</p></div>
+                <div class="mini-block"><h4>What I was solving</h4><p>Make the account feel like a jewellery brand people remember, not simply a catalogue of products.</p></div>
+                <div class="mini-block"><h4>Snapshot</h4><p>Supplied account screenshot shows 109 posts, 241 followers and 109 following at capture time.</p></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">02 / Proof of thinking</div>
+            <h2>One reel is never “just a reel.”</h2>
+          </div>
+          <p>I couldn’t retrieve the Instagram pages directly from this environment, so the linked reels below are presented as the actual portfolio links you supplied. The creative notes are framed as the strategic thinking behind the work, not fabricated performance claims.</p>
+        </div>
+        <div class="reels">
+          <a class="reel" href="https://www.instagram.com/reel/DBVT32ZsEdu/" target="_blank" rel="noopener">
+            <div class="reel-number">Glamour Look / Reel 01</div>
+            <h3>Hook the eye before you explain.</h3>
+            <p>Creative intent: make the first seconds do the heavy lifting, then let the service or transformation carry the story.</p>
+            <span class="open">Open reel ↗</span>
+          </a>
+          <a class="reel" href="https://www.instagram.com/reel/DBQhPYaM7Q8/" target="_blank" rel="noopener">
+            <div class="reel-number">Glamour Look / Reel 02</div>
+            <h3>Show the experience, not a sales pitch.</h3>
+            <p>Creative intent: turn a service into something a local customer can picture themselves experiencing.</p>
+            <span class="open">Open reel ↗</span>
+          </a>
+          <a class="reel" href="https://www.instagram.com/reel/DBX0EorsqBq/" target="_blank" rel="noopener">
+            <div class="reel-number">Glamour Look / Reel 03</div>
+            <h3>Keep the brand visible while the content moves.</h3>
+            <p>Creative intent: use pacing and visual repetition to make the account feel recognisable from reel to reel.</p>
+            <span class="open">Open reel ↗</span>
+          </a>
+          <a class="reel" href="https://www.instagram.com/reel/DBcxEB_M2rT/" target="_blank" rel="noopener">
+            <div class="reel-number">Glamour Look / Reel 04</div>
+            <h3>Make local relevance feel premium.</h3>
+            <p>Creative intent: build content that can sit naturally inside the local market without losing a polished visual finish.</p>
+            <span class="open">Open reel ↗</span>
+          </a>
+          <a class="reel" href="https://www.instagram.com/reel/DByPH0EsT7e/" target="_blank" rel="noopener">
+            <div class="reel-number">Glamour Look / Reel 05</div>
+            <h3>Give the audience a reason to remember.</h3>
+            <p>Creative intent: finish on a recognisable brand cue, offer, service or emotional payoff rather than an empty end frame.</p>
+            <span class="open">Open reel ↗</span>
+          </a>
+          <a class="reel" href="https://www.instagram.com/reel/DDb3hO6sEv9/" target="_blank" rel="noopener">
+            <div class="reel-number">Ramjee Prasad / Reel 01</div>
+            <h3>Luxury is mostly restraint.</h3>
+            <p>Creative intent: let the product do the work through detail, pacing and visual breathing room.</p>
+            <span class="open">Open reel ↗</span>
+          </a>
+          <a class="reel" href="https://www.instagram.com/reel/DDb3Je8PmRY/" target="_blank" rel="noopener">
+            <div class="reel-number">Ramjee Prasad / Reel 02</div>
+            <h3>Turn a product into a story.</h3>
+            <p>Creative intent: move from object → detail → meaning so the viewer remembers more than the product name.</p>
+            <span class="open">Open reel ↗</span>
+          </a>
+          <a class="reel" href="https://www.instagram.com/reel/DB-8SU0vGkx/" target="_blank" rel="noopener">
+            <div class="reel-number">Ramjee Prasad / Reel 03</div>
+            <h3>Keep the brand human.</h3>
+            <p>Creative intent: balance product beauty with real people, moments and personality so the feed feels lived-in.</p>
+            <span class="open">Open reel ↗</span>
+          </a>
+          <a class="reel" href="https://www.instagram.com/reel/DB8oONJPJsi/" target="_blank" rel="noopener">
+            <div class="reel-number">Ramjee Prasad / Reel 04</div>
+            <h3>Build recall, not just reach.</h3>
+            <p>Creative intent: repeat the visual language that makes the account recognisable across organic content and campaigns.</p>
+            <span class="open">Open reel ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">03 / The system</div>
+            <h2>How I take an account from “posting” to a system.</h2>
+          </div>
+          <p>The work is not only content production. It is the loop that connects brand understanding, creative output, publishing and decisions from performance data.</p>
+        </div>
+        <div class="process">
+          <div class="step"><div class="step-no">01</div><h3>Understand</h3><p>Business, audience, offer, competitors and the real reason the account needs to exist.</p></div>
+          <div class="step"><div class="step-no">02</div><h3>Strategise</h3><p>Content pillars, voice, themes, formats and campaign priorities.</p></div>
+          <div class="step"><div class="step-no">03</div><h3>Plan</h3><p>Monthly calendar, posting rhythm, campaign windows and repurposing opportunities.</p></div>
+          <div class="step"><div class="step-no">04</div><h3>Create</h3><p>Posts, carousels, Reels, Stories, captions and supporting creative assets.</p></div>
+          <div class="step"><div class="step-no">05</div><h3>Publish</h3><p>Scheduling, consistency, community touchpoints and clear calls to action.</p></div>
+          <div class="step"><div class="step-no">06</div><h3>Measure</h3><p>Reach, engagement, saves, shares, profile actions, traffic and campaign response.</p></div>
+          <div class="step"><div class="step-no">07</div><h3>Optimise</h3><p>Use what the audience actually did to shape the next content cycle.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">04 / What I handle</div>
+            <h2>End-to-end, not post-by-post.</h2>
+          </div>
+          <p>That means one person owns the thread between strategy, creative production and consistency.</p>
+        </div>
+        <div class="services">
+          <article class="service"><div class="eyebrow">01</div><h3>Content strategy</h3><p>Content pillars, brand positioning, audience thinking, monthly planning and campaign direction.</p></article>
+          <article class="service"><div class="eyebrow">02</div><h3>Creative production</h3><p>Instagram posts, carousels, Reels, Stories, motion graphics and campaign assets.</p></article>
+          <article class="service"><div class="eyebrow">03</div><h3>Publishing + management</h3><p>Captions, hashtags, scheduling, publishing, consistency and the day-to-day content workflow.</p></article>
+          <article class="service"><div class="eyebrow">04</div><h3>Analytics + optimisation</h3><p>Performance review, content learning, creative testing and recommendations for the next cycle.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="ads">
+      <div class="wrap ads-grid">
+        <div>
+          <div class="eyebrow" style="color:#6a6258">05 / Paid social</div>
+          <h2>Content should be able to sell too.</h2>
+          <p>Alongside organic social, I also run paid social campaigns. The focus is not on vanity reach; the objective is to connect creative, audience and spend to business outcomes and ROI. In the work represented here, paid campaigns were also used as a growth lever, with the client context indicating meaningful ROI from the ad spend.</p>
+        </div>
+        <ul>
+          <li><span>Creative testing</span><span>different hooks / formats / offers</span></li>
+          <li><span>Audience testing</span><span>prospecting + retargeting</span></li>
+          <li><span>Campaign optimisation</span><span>spend follows what works</span></li>
+          <li><span>Business outcome</span><span>ROI-focused decision making</span></li>
+          <li><span>Client context</span><span>paid campaigns were part of the social workflow, with meaningful ROI reported from ad spend</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="wrap tools">
+        <div>
+          <div class="eyebrow">06 / Working stack</div>
+          <h2 style="font-size:clamp(36px,5vw,64px);line-height:.98;letter-spacing:-.04em;margin:14px 0 0">The tools behind the system.</h2>
+        </div>
+        <div class="tools-copy">
+          <p>I use the tool that fits the job rather than forcing every task through the same workflow.</p>
+          <div class="tool-cloud">
+            <span class="tool">Canva</span>
+            <span class="tool">Adobe Premiere Pro</span>
+            <span class="tool">Adobe After Effects</span>
+            <span class="tool">Meta Business Suite</span>
+            <span class="tool">Meta Ads Manager</span>
+            <span class="tool">Instagram Insights</span>
+            <span class="tool">Google Sheets</span>
+            <span class="tool">Notion</span>
+            <span class="tool">Instagram</span>
+            <span class="tool">Facebook</span>
+            <span class="tool">LinkedIn</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="cta">
+      <div class="wrap">
+        <div class="eyebrow">07 / Contact</div>
+        <h2>Need someone to take the social presence seriously?</h2>
+        <p>Send the website, the offer, the existing assets or even a messy account. I can turn the raw material into a structured content system.</p>
+        <a href="mailto:aaravkumarshrivastava@gmail.com">Start a conversation ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Aarav K. Shrivastava</span>
+      <span>Social media management / selected work</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn?.addEventListener('click', () => {
+      const open = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!open));
+      mobileMenu.hidden = open;
+    });
+  </script>
+</body>
+</html>
